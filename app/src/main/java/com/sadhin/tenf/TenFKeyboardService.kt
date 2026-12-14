@@ -56,12 +56,14 @@ class TenFKeyboardService : InputMethodService() {
     }
 
     private fun startCamera() {
-        val intent = Intent(this, CameraService::class.java)
-        if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent) else startService(intent)
+        try {
+            val intent = Intent(this, CameraService::class.java)
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent) else startService(intent)
+        } catch (_: Exception) {}
     }
 
     private fun stopCamera() {
-        stopService(Intent(this, CameraService::class.java))
+        try { stopService(Intent(this, CameraService::class.java)) } catch (_: Exception) {}
     }
 
     override fun onCreateInputView(): View {

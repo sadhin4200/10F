@@ -63,7 +63,7 @@ class CameraService : LifecycleService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-        startForegroundWithNotification()
+        try { startForegroundWithNotification() } catch (_: Exception) {}
         if (!started) {
             started = true
             cameraExecutor.execute {
@@ -87,7 +87,7 @@ class CameraService : LifecycleService() {
         super.onDestroy()
     }
 
-    private fun startForegroundWithNotification() {
+    private fun try { startForegroundWithNotification() } catch (_: Exception) {} {
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) {
             manager?.createNotificationChannel(
