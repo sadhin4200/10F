@@ -87,7 +87,7 @@ class CameraService : LifecycleService() {
         super.onDestroy()
     }
 
-    private fun try { startForegroundWithNotification() } catch (_: Exception) {} {
+    private fun startForegroundWithNotification() {
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) {
             manager?.createNotificationChannel(
